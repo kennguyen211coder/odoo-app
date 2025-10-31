@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data noupdate="1">
+    <!-- Nhóm chỉ xem (Read-only) -->
+    <record id="task_group_viewer" model="res.groups">
+      <field name="name">Task Manager / Viewer</field>
+      <field name="category_id" ref="base.module_category_tutorial"/>
+      <!-- implied base group_user để chạy UI -->
+      <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Nhóm editor: có quyền tạo và sửa (không xóa) -->
+    <record id="task_group_editor" model="res.groups">
+      <field name="name">Task Manager / Editor</field>
+      <field name="category_id" ref="base.module_category_tutorial"/>
+      <field name="implied_ids" eval="[(4, ref('task_manager_pro.task_group_viewer'))]"/>
+    </record>
+
+    <!-- Nhóm manager: toàn quyền -->
+    <record id="task_group_manager" model="res.groups">
+      <field name="name">Task Manager / Manager</field>
+      <field name="category_id" ref="base.module_category_tutorial"/>
+      <field name="implied_ids" eval="[(4, ref('task_manager_pro.task_group_editor'))]"/>
+    </record>
+  </data>
+</odoo>

@@ -1,0 +1,6 @@
+<odoo>
+    <menuitem id="menu_task_root" name="Task Manager" sequence="10"/>
+    <menuitem id="menu_task_main" name="Danh sách công việc"
+              parent="menu_task_root"
+              action="action_task_manager"/>
+</odoo>

@@ -1,0 +1,49 @@
+from odoo import models, fields, api
+from datetime import date
+
+class Task(models.Model):
+    _name = 'task.manager'
+    _description = 'Task Manager'
+
+    name = fields.Char(string='Tên công việc', required=True)
+    description = fields.Text(string='Mô tả')
+    assigned_to = fields.Many2one('res.users', string='Người phụ trách')
+    deadline = fields.Date(string='Hạn chót')
+    priority = fields.Selection([
+        ('low', 'Thấp'),
+        ('medium', 'Trung bình'),
+        ('high', 'Cao')
+    ], string='Mức độ ưu tiên', default='medium')
+    state = fields.Selection([
+        ('todo', 'To Do'),
+        ('in_progress', 'In Progress'),
+        ('done', 'Done')
+    ], string='Trạng thái', default='todo')
+    progress = fields.Integer(string='Tiến độ (%)', default=0)
+    is_overdue = fields.Boolean(string='Trễ hạn', compute='_compute_is_overdue')
+
+    @api.depends('deadline', 'state')
+    def _compute_is_overdue(self):
+        for task in self:
+            task.is_overdue = (
+                task.deadline and task.state != 'done' and task.deadline < date.today()
+            )
+
+    def action_start(self):
+        for task in self:
+            task.state = 'in_progress'
+            task.progress = 50
+
+    def action_done(self):
+        for task in self:
+            task.state = 'done'
+            task.progress = 100
+
+    @api.onchange('state')
+    def _onchange_state(self):
+        if self.state == 'todo':
+            self.progress = 0
+        elif self.state == 'in_progress':
+            self.progress = 50
+        elif self.state == 'done':
+            self.progress = 100

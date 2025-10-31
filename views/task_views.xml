@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Form View -->
+  <record id="view_task_form" model="ir.ui.view">
+    <field name="name">task.manager.form</field>
+    <field name="model">task.manager</field>
+    <field name="arch" type="xml">
+      <form string="Task">
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="assigned_to"/>
+            <field name="deadline"/>
+            <field name="priority"/>
+            <field name="state"/>
+            <field name="progress"/>
+          </group>
+          <group>
+            <field name="description"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- list (List) View -->
+  <record id="view_task_list" model="ir.ui.view">
+    <field name="name">task.manager.list</field>
+    <field name="model">task.manager</field>
+    <field name="arch" type="xml">
+      <list string="Tasks">
+        <field name="name"/>
+        <field name="assigned_to"/>
+        <field name="deadline"/>
+        <field name="priority"/>
+        <field name="state"/>
+        <field name="progress"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- Kanban View -->
+  <record id="view_task_kanban" model="ir.ui.view">
+    <field name="name">task.manager.kanban</field>
+    <field name="model">task.manager</field>
+    <field name="arch" type="xml">
+      <kanban default_group_by="state">
+        
+        <templates>
+          <t t-name="kanban-box">
+            <!-- Guard: if record has an id, use stable key; otherwise render a temporary card without key -->
+            <t t-if="record.id.raw_value">
+              <div t-att-data-id="record.id.raw_value" class="o_kanban_record" t-att-key="'task-%s' % record.id.raw_value">
+                <div class="o_kanban_primary_left">
+                  <strong><field name="name"/></strong>
+                  <div><field name="assigned_to"/></div>
+                </div>
+                <div class="o_kanban_primary_right">
+                  <div><field name="priority"/></div>
+                  <div><field name="deadline"/></div>
+                </div>
+                <div class="o_kanban_secondary">
+                  <div><field name="progress"/></div>
+                </div>
+              </div>
+            </t>
+            <t t-else="">
+              <div class="o_kanban_record o_kanban_tmp">
+                <div class="o_kanban_primary_left">
+                  <strong><field name="name"/></strong>
+                  <div><field name="assigned_to"/></div>
+                </div>
+                <div class="o_kanban_primary_right">
+                  <div><field name="priority"/></div>
+                  <div><field name="deadline"/></div>
+                </div>
+                <div class="o_kanban_secondary">
+                  <div><field name="progress"/></div>
+                </div>
+              </div>
+            </t>
+          </t>
+        </templates>
+
+      </kanban>
+    </field>
+  </record>
+
+  <!-- Action -->
+  <record id="action_task_manager" model="ir.actions.act_window">
+    <field name="name">Tasks</field>
+    <field name="res_model">task.manager</field>
+    <field name="view_mode">kanban,list,form</field>
+    <field name="view_id" ref="view_task_kanban"/>
+    <field name="context">{'search_default_group_by_state': 1}</field>
+  </record>
+
+  <!-- Menu -->
+  <menuitem id="menu_task_root" name="Task Manager" sequence="10"/>
+  <menuitem id="menu_task" name="Tasks" parent="menu_task_root" action="action_task_manager"/>
+</odoo>

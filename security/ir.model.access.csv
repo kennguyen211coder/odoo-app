@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_task_manager_viewer,access.task.manager.viewer,model_task_manager,task_manager_pro.task_group_viewer,1,0,0,0
+access_task_manager_editor,access.task.manager.editor,model_task_manager,task_manager_pro.task_group_editor,1,1,1,0
+access_task_manager_manager,access.task.manager.manager,model_task_manager,task_manager_pro.task_group_manager,1,1,1,1
